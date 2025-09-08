@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Animated Login</title>
+<style>
+    body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  height: 100vh;
+  overflow: hidden;
+  /* Remove your existing background */
+  /* background: linear-gradient(to right, #56CCF2, #2F80ED); */
+
+  background: linear-gradient(-45deg, #56CCF2, #2F80ED, #ff9a9e, #fad0c4);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.login-box{
+    text-align: center;
+    width: 400px;
+    border: 2px solid rgb(233, 14, 178);
+}
+
+@keyframes gradientBG {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+
+    .boy {
+        width: 400px;
+        height: 400px;
+    }
+    .login-box input {
+    width: 350px;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+    outline: none;
+    font-size: 16px;
+    animation: bgColorChange 10s linear infinite;
+}
+
+/* Animate background colors smoothly */
+@keyframes bgColorChange {
+    0% { background-color: #e0f7fa; }
+    25% { background-color: #ffe0b2; }
+    50% { background-color: #c8e6c9; }
+    75% { background-color: #f8bbd0; }
+    100% { background-color: #e0f7fa; }
+}
+
+.login-box input:focus {
+    border-color: #2F80ED;
+    box-shadow: 0 0 8px rgba(47, 128, 237, 0.7);
+    transform: scale(1.03);
+    animation: none; /* Stop background animation on focus for clarity */
+}
+
+
+
+/* Button animations (as before, with pulse glow) */
+.login-box button {
+    width: 50%;
+    padding: 10px;
+    background: #2F80ED;
+    color: white;
+    border: none;
+    margin-left: 10%;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.3s, box-shadow 0.3s;
+    box-shadow: 0 4px 15px rgba(47, 128, 237, 0.4);
+    animation: pulseGlow 3s infinite ease-in-out;
+}
+
+.login-box button:hover {
+    background: #1b5fc4;
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(27, 95, 196, 0.7);
+}
+
+.login-box button:active {
+    transform: scale(0.95);
+    box-shadow: 0 3px 10px rgba(27, 95, 196, 0.5);
+}
+
+/* Glowing pulse animation */
+@keyframes pulseGlow {
+    0% {
+        box-shadow: 0 0 6px 0 rgba(47, 128, 237, 0.7);
+    }
+    50% {
+        box-shadow: 0 0 14px 6px rgba(47, 128, 237, 0.9);
+    }
+    100% {
+        box-shadow: 0 0 6px 0 rgba(47, 128, 237, 0.7);
+    }
+}
+
+    
+
+    
+
+    .error {
+        color: red;
+        font-size: 14px;
+        height: 18px;
+    }
+</style>
+</head>
+<body>
+     <img src="boy 1.png" class="boy" alt="Boy">
+
+<div class="container">
+    <!-- Boy on the left -->
+   
+    
+    <!-- Login form -->
+    <div class="login-box">
+        <h2>Login</h2>
+        <div class="error" id="error"></div>
+        <input type="text" id="username" placeholder="Username">
+        <input type="password" id="password" placeholder="Password">
+        <button onclick="checkLogin()">Login</button>
+    </div>
+</div>
+
+<script>
+    function checkLogin() {
+        const user = document.getElementById("username").value;
+        const pass = document.getElementById("password").value;
+        const errorMsg = document.getElementById("error");
+
+        // Change these to your own username & password
+        const correctUser = "smdaakhil";
+        const correctPass = "12345";
+
+        if (user === correctUser && pass === correctPass) {
+            window.location.href = "index.html";
+        } else {
+            errorMsg.textContent = "Invalid username or password!";
+        }
+    }
+</script>
+
+</body>
+</html>
